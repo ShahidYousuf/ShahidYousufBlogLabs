@@ -5,6 +5,7 @@ Runnable code for the hands-on tutorials on [shahidyousuf.dev](https://shahidyou
 | Lab | Article |
 |---|---|
 | [reencrypt-vault-transit-data-python](reencrypt-vault-transit-data-python/) | [How to Move Vault-Encrypted Data to New Keys Safely](https://shahidyousuf.dev/blog/reencrypt-vault-transit-data-python/) |
+| [postgres-job-queue-python](postgres-job-queue-python/) | [How to Build a Job Queue in Postgres and Python](https://shahidyousuf.dev/blog/postgres-job-queue-python/) |
 
 Every lab runs locally in Docker with throwaway data and dev-only credentials. None of it is production configuration.
 
