@@ -32,7 +32,7 @@ docker compose exec -T db psql -U app -d shop -f - < reset.sql
 | 4. Claim with a lease | `pgqueue.py`, `worker.py` |
 | 5. Crash a worker mid-job | `worker.py --crash`, `check_fence.py` |
 | 6. Retry a flaky email provider | `flaky.py` |
-| 7. Enqueue with the order, wake with NOTIFY | `checkout.py`, `latency.sql` |
+| 7. Enqueue with the order, wake with NOTIFY, wake on time for retries and delayed jobs | `checkout.py`, `latency.sql`, `later.py`, `lateness.sql` |
 | 8. Keep the jobs table healthy | `forgotten.py`, `health.sql`, `monitor.sql`, `cleanup.sql` |
 
 ## Clean up
