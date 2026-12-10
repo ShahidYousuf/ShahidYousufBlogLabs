@@ -60,11 +60,23 @@ def outstanding(conn):
     ).fetchone()[0]
 
 
+def next_due(conn, poll):
+    """Seconds until the earliest queued job is due, capped at poll."""
+    secs = conn.execute(
+        "SELECT extract(epoch FROM min(run_at) - now())"
+        " FROM jobs WHERE status = 'queued'"
+    ).fetchone()[0]
+    return poll if secs is None else min(poll, max(float(secs), 0.05))
+
+
 def wait_for_work(listener, seconds):
     """Sleep until a NOTIFY arrives, the timeout passes, or we stop."""
     deadline = time.monotonic() + seconds
-    while not stop.is_set() and time.monotonic() < deadline:
-        for _ in listener.notifies(timeout=1, stop_after=1):
+    while not stop.is_set():
+        left = deadline - time.monotonic()
+        if left <= 0:
+            return
+        for _ in listener.notifies(timeout=min(1, left), stop_after=1):
             return
 
 
@@ -85,7 +97,7 @@ def work(worker, args):
                 continue
             if args.drain and outstanding(conn) == 0:
                 return
-            wait_for_work(listener, args.poll)
+            wait_for_work(listener, next_due(conn, args.poll))
 
 
 def main():
